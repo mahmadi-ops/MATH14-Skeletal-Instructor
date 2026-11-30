@@ -9,6 +9,13 @@
   size.  Two sessions of six problems each, every problem followed by its
   solution slides.
 
+  One slide is not in the instructor's original deck: "Checking the double
+  integral" (p11-d), right after Solution 11.  It was added on Nov 30,
+  2026 at the instructor's request, transcribed from the instructor's
+  one-page note problem-11.pdf: why the integral of y over the disk
+  x^2 + (y - 1)^2 <= 1 equals pi (reflect the disk across y = 1), and how
+  that gives -7 pi.  Solution 11's answer step links to it.
+
   This repository carries the full deck, with solutions.  The student
   skeletal site (MATH14-Skeletal) has a problems-only copy until the
   solutions are released; see the comment in its copy of this file.
