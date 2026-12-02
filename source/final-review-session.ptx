@@ -20,6 +20,13 @@
   skeletal site (MATH14-Skeletal) has a problems-only copy until the
   solutions are released; see the comment in its copy of this file.
 
+  Problem 7 is not the instructor's original: on Dec 2, 2026, at the
+  instructor's request, the 3D problem (the center of mass of the solid
+  inside x^2 + y^2 = 1 under z = 4 - x^2 - y^2) was replaced by a 2D
+  one, the center of mass of the plate of constant density between
+  y = 4 - x^2 and the x-axis, (0, 8/5), with a PreFigure diagram of the
+  plate on its solution slide.
+
   The "sec-exercises-" id prefix lets assets/unnumbered-chapter.css hide
   its number like the rest of the chapter.  Included at the end of the
   assignments chapter, after the Exam 3 Review Session.
