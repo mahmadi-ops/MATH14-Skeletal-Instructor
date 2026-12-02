@@ -1,13 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Final Exam Review: the slides of the two in-class review sessions.
+  Final Exam Review: the slides of the in-class review.
 
   The deck is the instructor's own HTML file (math14-final-review-slides,
   Nov 2026), at assets/final-review-slides.html; it is served from the
   external directory and embedded here in an iframe, the way
   subsec-brain-map.ptx embeds the brain map, with a link to open it full
-  size.  Two sessions of six problems each, every problem followed by its
-  solution slides.
+  size.  Twelve problems in one part, in numerical order, every problem
+  followed by its solution slides.
+
+  Restyled on Dec 2, 2026, at the instructor's request, to match the
+  MATH 13 final review deck (MATH13-Skeletal-Instructor,
+  final-review-session.ptx there): the first slide is a menu of the
+  twelve problems by topic, and "Menu" in the top bar (or the M key)
+  comes back to it from any slide; no timers and no split into two
+  sessions; a Keys panel; and "Save as PDF", which prints every slide,
+  one to a page, with every step shown (pressed inside the frame, it
+  opens the deck in a tab of its own and prints there).  The frame in the
+  book is narrower than 720 pixels, so the deck opens there as one
+  scrolling page.  Its "Full screen" button asks for full screen from
+  inside the frame, and the enlarged deck switches to slides by itself;
+  where the frame may not go full screen, the deck opens in a tab of its
+  own instead.  That is the case in this book, whose xsl/custom-html.xsl
+  does not give an interactive/@iframe frame allowfullscreen (the
+  MATH14-Skeletal and MATH-14-Instructor stylesheets do).  The same deck
+  is in MATH14-Skeletal-Instructor and MATH-14-Instructor.
 
   One slide is not in the instructor's original deck: "Checking the double
   integral" (p11-d), right after Solution 11.  It was added on Nov 30,
@@ -18,7 +35,8 @@
 
   This repository carries the full deck, with solutions.  The student
   skeletal site (MATH14-Skeletal) has a problems-only copy until the
-  solutions are released; see the comment in its copy of this file.
+  solutions are released; see the comment in its copy of this file.  When
+  they are released, its two paragraphs below become these two.
 
   Problem 7 is not the instructor's original: on Dec 2, 2026, at the
   instructor's request, the 3D problem (the center of mass of the solid
@@ -35,23 +53,30 @@
   <title>Final Exam Review</title>
 
   <p>
-    The slides of the final exam review, in two sessions of six problems
-    each: Session 1 (Problems 1 to 6) on curves, line integrals and
-    multiple integrals, and Session 2 (Problems 7 to 12) on applications
-    and the big theorems.
+    The slides of the final exam review: twelve problems, each followed by
+    its solution. The first slide is a menu of the twelve problems by
+    topic. Choose a problem there; <q>Menu</q>, at the top, comes back to
+    the list from anywhere.
   </p>
+
   <p>
-    Try each problem before you look at its solution. In the slides, <q>Next</q> (or the right arrow key) moves on
-    one slide or one step at a time, and <q>Read all</q> shows every slide
-    on one scrolling page. For comfortable reading,
+    In the frame below the slides open as one scrolling page.
+    <q>Full screen</q>, at the top of the frame, turns them into a
+    presentation, where <q>Next</q> (or the right arrow key) moves on one
+    step or one slide at a time. <q>Save as PDF</q> saves the whole
+    presentation, one slide to a page with every solution shown in full:
+    choose <q>Save as PDF</q> as the destination in the print window that
+    opens. You can also
     <url href="external/final-review-slides.html" visual="">open the slides full size in a new tab</url>.
   </p>
 
   <interactive xml:id="interactive-final-review-slides" iframe="final-review-slides.html" width="100%" aspect="4:3">
     <instructions>
       <p>
-        One problem per slide. <q>Next</q> and <q>Back</q> move through
-        the slides; <q>Read all</q> stacks every slide on one page.
+        <q>Menu</q> lists the twelve problems. <q>Present</q> switches
+        between one scrolling page and one slide at a time,
+        <q>Keys</q> lists the keyboard shortcuts, and <q>Save as PDF</q>
+        prints every slide, one to a page.
       </p>
     </instructions>
     <static>
