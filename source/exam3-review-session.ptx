@@ -4,13 +4,27 @@
   worked solutions.
 
   The deck is the instructor's own HTML file (math14-exam3-review-slides,
-  Nov 2026), unchanged, at assets/exam3-review-slides.html; it is served
+  Nov 2026), at assets/exam3-review-slides.html; it is served
   from the external directory and embedded here in an iframe, the way
   subsec-brain-map.ptx embeds the brain map, with a link to open it full
   size.  Six problems (substitution and the Jacobian, mass and center of
   mass, Green's theorem, flux through a surface, Stokes' theorem, and
   reasoning without computing), each followed by its solution slides.
   The solutions are posted, so the full deck is the same in every book.
+
+  Its two rotatable 3D figures were improved on Dec 3, 2026, at the
+  instructor's request, with those of the final review deck: the deck
+  lays each WebGL frame out two or three times larger and scales it back
+  down, so the figures are drawn at the screen's full resolution; the
+  Asymptote renderer embedded in each figure draws the labels last, over
+  everything, so a label inside or behind a translucent surface stays
+  readable and stays on its point when the figure is rotated; the
+  paraboloid cap is softly lit, as in the MATH 13 deck, so its shape
+  shows (the flat triangle keeps its flat color); and the stills (shown
+  before a figure starts, in Save as PDF, and without WebGL) are
+  1200-pixel renders of the same figures instead of the old vector
+  pictures, at the same size.  A new build of the deck would have to be
+  given these changes again.
 
   The "sec-exercises-" id prefix lets assets/unnumbered-chapter.css hide
   its number like the rest of the chapter.  Included at the end of the

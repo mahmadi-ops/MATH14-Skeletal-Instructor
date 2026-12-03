@@ -26,6 +26,21 @@
   MATH14-Skeletal and MATH-14-Instructor stylesheets do).  The same deck
   is in MATH14-Skeletal-Instructor and MATH-14-Instructor.
 
+  The five rotatable 3D figures were improved on Dec 3, 2026, at the
+  instructor's request: the deck lays each WebGL frame out two or three
+  times larger and scales it back down, so the figures are drawn at the
+  screen's full resolution; the Asymptote renderer embedded in each
+  figure draws the labels last, over everything, so a label inside or
+  behind a translucent surface (phi = pi/4 in Problem 6, the unit normal
+  in Problem 11) stays readable and stays on its point when the figure is
+  rotated; the cone, the sphere cap, the saddle and the cylinder are
+  softly lit, as in the MATH 13 deck, so their shape shows (the faint
+  paraboloid behind the plane piece S of Problem 11 and the flat pieces
+  keep their flat color); and the stills (shown before a figure starts,
+  in Save as PDF, and without WebGL) are 1200-pixel renders of the same
+  figures instead of the old vector pictures, at the same size.  A new
+  build of the deck would have to be given these changes again.
+
   One slide is not in the instructor's original deck: "Checking the double
   integral" (p11-d), right after Solution 11.  It was added on Nov 30,
   2026 at the instructor's request, transcribed from the instructor's
