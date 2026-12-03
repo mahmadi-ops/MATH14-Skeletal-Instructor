@@ -12,6 +12,17 @@
   reasoning without computing), each followed by its solution slides.
   The solutions are posted, so the full deck is the same in every book.
 
+  Restyled on Dec 3, 2026, at the instructor's request, to match the
+  final review deck (final-review-session.ptx): the first slide is a menu
+  of the six problems by topic, and "Menu" in the top bar (or the M key)
+  comes back to it from any slide; no timers; a Keys panel; and "Save as
+  PDF", which prints every slide, one to a page, with every step shown
+  (pressed inside the frame, it opens the deck in a tab of its own and
+  prints there).  In the narrow frame of the book the deck opens as one
+  scrolling page, and "Full screen" turns it into slides; in
+  MATH14-Skeletal-Instructor, whose frames may not go full screen, that
+  button opens the deck in a tab of its own instead.
+
   Its two rotatable 3D figures were improved on Dec 3, 2026, at the
   instructor's request, with those of the final review deck: the deck
   lays each WebGL frame out two or three times larger and scales it back
@@ -36,30 +47,37 @@
   <title>Exam 3 Review Session</title>
 
   <p>
-    The slides of the Exam 3 review session, with worked solutions. Six
-    problems: substitution and the Jacobian, mass and center of mass,
-    Green's theorem, flux through a surface, Stokes' theorem, and a
-    question to answer without computing. Sections:
+    The slides of the Exam 3 review session: six problems, each followed
+    by its solution. The first slide is a menu of the six problems by
+    topic: substitution and the Jacobian, mass and center of mass, Green's
+    theorem, flux through a surface, Stokes' theorem, and a question to
+    answer without computing. Choose a problem there; <q>Menu</q>, at the
+    top, comes back to the list from anywhere. Sections:
     <xref ref="section-mass-center-of-mass" text="title"/>,
     <xref ref="section-jacobian-substitution" text="title"/>,
     <xref ref="section-surface-integrals" text="title"/>,
     <xref ref="section-greens-theorem" text="title"/>, and
     <xref ref="section-stokes-theorem" text="title"/>.
   </p>
+
   <p>
-    Try each problem before you look at its solution. In the slides,
-    <q>Next</q> (or the right arrow key) reveals a solution one step at a
-    time, and <q>Read all</q> shows every slide on one scrolling page.
-    For comfortable reading,
+    In the frame below the slides open as one scrolling page.
+    <q>Full screen</q>, at the top of the frame, turns them into a
+    presentation, where <q>Next</q> (or the right arrow key) moves on one
+    step or one slide at a time. <q>Save as PDF</q> saves the whole
+    presentation, one slide to a page with every solution shown in full:
+    choose <q>Save as PDF</q> as the destination in the print window that
+    opens. You can also
     <url href="external/exam3-review-slides.html" visual="">open the slides full size in a new tab</url>.
   </p>
 
   <interactive xml:id="interactive-exam3-review-slides" iframe="exam3-review-slides.html" width="100%" aspect="4:3">
     <instructions>
       <p>
-        One problem per slide, followed by its solution. <q>Next</q> and
-        <q>Back</q> move through the slides and the steps of a solution;
-        <q>Read all</q> stacks every slide on one page.
+        <q>Menu</q> lists the six problems. <q>Present</q> switches
+        between one scrolling page and one slide at a time,
+        <q>Keys</q> lists the keyboard shortcuts, and <q>Save as PDF</q>
+        prints every slide, one to a page.
       </p>
     </instructions>
     <static>
