@@ -60,6 +60,12 @@
   y = 4 - x^2 and the x-axis, (0, 8/5), with a PreFigure diagram of the
   plate on its solution slide.
 
+  In the slides view every slide fits the screen (Dec 4, 2026, at the
+  instructor's request): a slide that would have to scroll, up or down or
+  sideways, gets a smaller type size until it does not, and its formulas
+  and figures shrink with it. A new build of the deck would need this
+  again.
+
   The "sec-exercises-" id prefix lets assets/unnumbered-chapter.css hide
   its number like the rest of the chapter.  Included at the end of the
   assignments chapter, after the Exam 3 Review Session.

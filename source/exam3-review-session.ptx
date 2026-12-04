@@ -37,6 +37,12 @@
   pictures, at the same size.  A new build of the deck would have to be
   given these changes again.
 
+  In the slides view every slide fits the screen (Dec 4, 2026, at the
+  instructor's request): a slide that would have to scroll, up or down or
+  sideways, gets a smaller type size until it does not, and its formulas
+  and figures shrink with it. A new build of the deck would need this
+  again.
+
   The "sec-exercises-" id prefix lets assets/unnumbered-chapter.css hide
   its number like the rest of the chapter.  Included at the end of the
   assignments chapter of the skeletal book (MATH14-Skeletal), the

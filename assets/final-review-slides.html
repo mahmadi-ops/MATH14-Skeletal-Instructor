@@ -345,6 +345,7 @@ button.tile.mitem:hover { border-color: var(--accent); }
     break-after: page; break-inside: avoid;
   }
   .deck[data-mode] .slide:last-of-type { break-after: auto; }
+  .deck[data-mode] .slide { font-size: 1em !important; }   /* the sizes fitted to the screen do not apply to a page */
   .deck[data-mode] .step:not(.shown) { visibility: visible !important; }
   figure.asy3d .asybox img { visibility: visible !important; }
   mjx-container[display="true"] { overflow: visible !important; }
@@ -1150,9 +1151,47 @@ window.MathJax = {
   }
   function pendingStep() { return slides[i].querySelector(".step:not(.shown)"); }
   function pos() { return Math.max(0, order.indexOf(i)); }
+  /* ---------- every slide fits the screen ----------
+     In the slides view a slide that is taller or wider than the screen (a long solution, a wide formula, a phone
+     turned sideways) gets a smaller type size, found by bisection, until nothing on it scrolls, up or down or sideways.
+     Everything on a slide is sized in em, so its formulas and figures shrink with its text. Hidden steps keep their
+     place, so the size does not change as the steps appear. The reading view scrolls by design and keeps the full size. */
+  function overflows(s) {
+    if (s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1) return true;
+    var ms = s.querySelectorAll('mjx-container[display="true"]');
+    for (var k = 0; k < ms.length; k++) if (ms[k].scrollWidth > ms[k].clientWidth + 1) return true;
+    return false;
+  }
+  function fitSlide(s) {
+    var key = window.innerWidth + "x" + window.innerHeight;
+    if (s.getAttribute("data-fit") === key) return;
+    s.setAttribute("data-fit", key);
+    s.style.fontSize = "";
+    if (!overflows(s)) return;
+    var lo = 0.25, hi = 1;
+    for (var k = 0; k < 9; k++) {
+      var mid = (lo + hi) / 2;
+      s.style.fontSize = mid + "em";
+      if (overflows(s)) hi = mid; else lo = mid;
+    }
+    s.style.fontSize = lo + "em";
+  }
+  function fitActive() {
+    if (mode() === "present") { fitSlide(slides[i]); return; }
+    slides.forEach(function (s) { if (s.hasAttribute("data-fit")) { s.removeAttribute("data-fit"); s.style.fontSize = ""; } });
+  }
+  /* the type and the formulas arrive after the first layout, and the window can change size (full screen, a phone turned) */
+  function refit() { slides.forEach(function (s) { s.removeAttribute("data-fit"); }); fitActive(); }
+  var refitT = null;
+  window.addEventListener("resize", function () { clearTimeout(refitT); refitT = setTimeout(refit, 120); });
+  window.addEventListener("load", function () {
+    try { window.MathJax.startup.promise.then(refit); } catch (e) {}
+    try { document.fonts.ready.then(refit); } catch (e) {}
+  });
   function render() {
     var p = pos();
     slides.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    fitActive();
     setHTML(el("count"), '<span class="vh">Slide </span>' + (p + 1) + '<span aria-hidden="true"> / </span><span class="vh"> of </span>' + order.length);
     el("bar").style.width = (100 * p / (order.length - 1)) + "%";
     setOff(el("btn-prev"), p === 0 && !slides[i].querySelector(".step.shown"));
