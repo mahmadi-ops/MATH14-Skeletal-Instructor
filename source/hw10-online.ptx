@@ -35,6 +35,10 @@
 <!-- fixed set of numbers ("Here A = 3 and h = 2 ..."), which was wrong for   -->
 <!-- every student who drew other numbers; those lines now use the problem's  -->
 <!-- own values through <eval>, with a few <de-object>s for the products.     -->
+<!-- The tetrahedron solution (ex-r4p-tetrahedron) was written out in seven  -->
+<!-- labelled steps on Dec 5, 2026, at the instructor's request: the         -->
+<!-- divergence, the Divergence Theorem, the limits, the z-, y- and          -->
+<!-- x-integrations, the result, and a check by volume and centroid.         -->
 <section xml:id="sec-exercises-hw10-online" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Assignment 10</title>
 
@@ -503,23 +507,108 @@ axes(2.4, 2.3, h + 1.4);
     </evaluation>
       <solution include-automatic="no">
       <p component="hw10-solutions">
-        <m>\nabla \cdot \mathbf{F} = 0 + 1 + x = 1 + x</m>. The
-        tetrahedron <m>E</m> has vertices <m>(0,0,0)</m>,
-        <m>(a,0,0)</m>, <m>(0,b,0)</m>, <m>(0,0,c)</m>, so
+        Write <m>a</m>, <m>b</m> and <m>c</m> for the intercepts of the
+        plane <m>\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1</m> on the
+        three axes; in this problem <m>a = <eval obj="a"/></m>,
+        <m>b = <eval obj="b"/></m> and <m>c = <eval obj="c"/></m>. The
+        tetrahedron <m>E</m> has vertices <m>(0,0,0)</m>, <m>(a,0,0)</m>,
+        <m>(0,b,0)</m> and <m>(0,0,c)</m>, and <m>S</m> is its whole
+        boundary, oriented outward.
+      </p>
+      <p component="hw10-solutions">
+        <term>Step 1: the divergence.</term> With
+        <m>\mathbf{F} = \langle z,\ y,\ zx \rangle</m>,
+      </p>
+      <me component="hw10-solutions">
+        \nabla \cdot \mathbf{F}
+        = \frac{\partial}{\partial x}(z) + \frac{\partial}{\partial y}(y)
+        + \frac{\partial}{\partial z}(zx)
+        = 0 + 1 + x = 1 + x.
+      </me>
+      <p component="hw10-solutions">
+        <term>Step 2: the Divergence Theorem.</term> <m>S</m> is a closed
+        surface, the boundary of <m>E</m>, so the outward flux through
+        <m>S</m> is the integral of the divergence over <m>E</m>:
       </p>
       <me component="hw10-solutions">
         \iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma
-        = \iiint_E (1+x)\,dV
-        = \frac{bc}{2}\int_0^{a}(1+x)\left(1-\frac{x}{a}\right)^2 dx
-        = \frac{abc\,(a+4)}{24},
+        = \iiint_E (1+x)\,dV.
       </me>
       <p component="hw10-solutions">
-        using <m>\int_0^{a}(1+x)\left(1-\tfrac{x}{a}\right)^2 dx
-        = \tfrac{a}{3} + \tfrac{a^2}{12} = \tfrac{a(a+4)}{12}</m>.
+        <term>Step 3: the limits of integration.</term> Solving the plane's
+        equation for <m>z</m> gives the top of <m>E</m>,
+        <m>z = c\left(1 - \frac{x}{a} - \frac{y}{b}\right)</m>. That plane
+        meets the <m>xy</m>-plane along the line
+        <m>y = b\left(1 - \frac{x}{a}\right)</m>, and <m>x</m> runs from
+        <m>0</m> to <m>a</m>. So
+      </p>
+      <me component="hw10-solutions">
+        \iiint_E (1+x)\,dV
+        = \int_0^{a} \int_0^{b(1 - x/a)} \int_0^{c(1 - x/a - y/b)}
+        (1+x)\,dz\,dy\,dx.
+      </me>
+      <p component="hw10-solutions">
+        <term>Step 4: integrate in <m>z</m>.</term> The integrand
+        <m>1+x</m> does not depend on <m>z</m>, so the innermost integral
+        is <m>1+x</m> times the length of the interval:
+      </p>
+      <me component="hw10-solutions">
+        \int_0^{c(1 - x/a - y/b)} (1+x)\,dz
+        = c\,(1+x)\left(1 - \frac{x}{a} - \frac{y}{b}\right).
+      </me>
+      <p component="hw10-solutions">
+        <term>Step 5: integrate in <m>y</m>.</term> The factor <m>1+x</m>
+        does not depend on <m>y</m> and comes out of the integral. Write
+        <m>u = 1 - \frac{x}{a}</m>, a constant in this step, so that
+        <m>y</m> runs from <m>0</m> to <m>bu</m>:
+      </p>
+      <me component="hw10-solutions">
+        \int_0^{bu} c\left(u - \frac{y}{b}\right) dy
+        = c\left[\, uy - \frac{y^2}{2b} \,\right]_0^{bu}
+        = c\left(bu^2 - \frac{bu^2}{2}\right)
+        = \frac{bc}{2}\left(1 - \frac{x}{a}\right)^2.
+      </me>
+      <p component="hw10-solutions">
+        This is the area of the triangular cross-section of <m>E</m> at
+        <m>x</m>, shown in the figure. So far,
+      </p>
+      <me component="hw10-solutions">
+        \iiint_E (1+x)\,dV
+        = \frac{bc}{2} \int_0^{a} (1+x)\left(1 - \frac{x}{a}\right)^2 dx.
+      </me>
+      <p component="hw10-solutions">
+        <term>Step 6: integrate in <m>x</m>.</term> Substitute
+        <m>u = 1 - \frac{x}{a}</m>: then <m>x = a(1-u)</m>,
+        <m>dx = -a\,du</m>, and <m>u</m> runs from <m>1</m> down to
+        <m>0</m>. Turning the limits around absorbs the minus sign:
+      </p>
+      <md component="hw10-solutions">
+        <mrow>\int_0^{a} (1+x)\left(1 - \frac{x}{a}\right)^2 dx
+        &amp;= a \int_0^{1} \bigl(1 + a(1-u)\bigr)\,u^2\,du
+        = a \int_0^{1} \bigl((1+a)\,u^2 - a\,u^3\bigr)\,du</mrow>
+        <mrow>&amp;= a\left(\frac{1+a}{3} - \frac{a}{4}\right)
+        = \frac{a\,(a+4)}{12}.</mrow>
+      </md>
+      <p component="hw10-solutions">
+        <term>Step 7: put the pieces together.</term>
+      </p>
+      <me component="hw10-solutions">
+        \iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma
+        = \frac{bc}{2} \cdot \frac{a\,(a+4)}{12}
+        = \frac{abc\,(a+4)}{24}.
+      </me>
+      <p component="hw10-solutions">
+        <term>A check.</term> <m>\iiint_E 1\,dV</m> is the volume of
+        <m>E</m>, <m>\frac{abc}{6}</m>, and
+        <m>\iiint_E x\,dV = \bar{x}\cdot\text{Vol}(E)</m>, where
+        <m>\bar{x} = \frac{a}{4}</m> is the <m>x</m>-coordinate of the
+        centroid of <m>E</m> (the average of its four vertices). Their sum,
+        <m>\frac{abc}{6} + \frac{a}{4}\cdot\frac{abc}{6}
+        = \frac{abc\,(a+4)}{24}</m>, agrees.
       </p>
       <p component="hw10-solutions">
-        Here <m>a = <eval obj="a"/></m>, <m>b = <eval obj="b"/></m> and
-        <m>c = <eval obj="c"/></m>, so the flux is
+        With <m>a = <eval obj="a"/></m>, <m>b = <eval obj="b"/></m> and
+        <m>c = <eval obj="c"/></m>, the flux is
         <m>\dfrac{\left(<eval obj="a"/>\right)\left(<eval obj="b"/>\right)\left(<eval obj="c"/>\right)\left(<eval obj="a"/>+4\right)}{24}
         = \dfrac{<eval obj="fluxnum"/>}{24} = <eval obj="flux"/></m>.
       </p>
