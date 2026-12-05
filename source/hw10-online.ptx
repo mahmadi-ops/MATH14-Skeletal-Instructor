@@ -35,15 +35,19 @@
 <!-- fixed set of numbers ("Here A = 3 and h = 2 ..."), which was wrong for   -->
 <!-- every student who drew other numbers; those lines now use the problem's  -->
 <!-- own values through <eval>, with a few <de-object>s for the products.     -->
-<!-- The tetrahedron solution (ex-r4p-tetrahedron) was written out in seven  -->
-<!-- labelled steps on Dec 5, 2026, at the instructor's request: the         -->
-<!-- divergence, the Divergence Theorem, the limits, the z-, y- and          -->
-<!-- x-integrations, the result, and a check by volume and centroid.         -->
-<!-- Step 3 has two figures of its own: an Asymptote drawing of E above its  -->
-<!-- projection D onto the xy-plane, with a vertical segment for the z-limits -->
-<!-- (fig-hw10o-sol-tetrahedron-shadow), and a PreFigure diagram of D with a  -->
-<!-- vertical strip for the y-limits (fig-hw10o-sol-tetrahedron-region),      -->
-<!-- without annotations, as this solution is randomized.                     -->
+<!-- The tetrahedron solution (ex-r4p-tetrahedron) has two methods (Dec 5,   -->
+<!-- 2026, at the instructor's request).  Steps 1 and 2 (the divergence and   -->
+<!-- the Divergence Theorem) are shared.  Method 1 integrates in z, then y,   -->
+<!-- then x: Step 3 states the limits of all three variables first, Steps 4  -->
+<!-- to 6 carry out every integration in full (the x-integral by expanding   -->
+<!-- and integrating term by term), Step 7 gives the result.  Method 2 is the -->
+<!-- original solution, by cross-sections.  A check by volume and centroid   -->
+<!-- and the student's own numbers follow both.  Step 3 has two figures: an   -->
+<!-- Asymptote drawing of E above its projection D onto the xy-plane, with a  -->
+<!-- vertical segment for the z-limits (fig-hw10o-sol-tetrahedron-shadow),   -->
+<!-- and a PreFigure diagram of D with a vertical strip for the y-limits      -->
+<!-- (fig-hw10o-sol-tetrahedron-region), without annotations, as this        -->
+<!-- solution is randomized.  The cross-section figure stays at the end.      -->
 <section xml:id="sec-exercises-hw10-online" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Assignment 10</title>
 
@@ -540,20 +544,32 @@ axes(2.4, 2.3, h + 1.4);
         = \iiint_E (1+x)\,dV.
       </me>
       <p component="hw10-solutions">
-        <term>Step 3: the limits of integration.</term> Solving the plane's
-        equation for <m>z</m> gives the top of <m>E</m>,
-        <m>z = c\left(1 - \frac{x}{a} - \frac{y}{b}\right)</m>. That plane
-        meets the <m>xy</m>-plane along the line
-        <m>y = b\left(1 - \frac{x}{a}\right)</m>, so the projection
-        <m>D</m> of <m>E</m> onto the <m>xy</m>-plane is the triangle under
-        that line, and <m>x</m> runs from <m>0</m> to <m>a</m> (see the two
-        figures below). So
+        <term>Method 1: integrate in <m>z</m>, then in <m>y</m>, then in <m>x</m>.</term>
       </p>
-      <me component="hw10-solutions">
-        \iiint_E (1+x)\,dV
-        = \int_0^{a} \int_0^{b(1 - x/a)} \int_0^{c(1 - x/a - y/b)}
-        (1+x)\,dz\,dy\,dx.
-      </me>
+      <p component="hw10-solutions">
+        <term>Step 3: the limits of integration.</term> We integrate in
+        <m>z</m> first, then in <m>y</m>, then in <m>x</m>. The limits of
+        all three variables, from the inside out:
+      </p>
+      <md component="hw10-solutions">
+        <mrow>0 &amp;\le z \le c\left(1 - \frac{x}{a} - \frac{y}{b}\right),
+        &amp;&amp;\text{from the floor } z = 0 \text{ up to the slanted face,}</mrow>
+        <mrow>0 &amp;\le y \le b\left(1 - \frac{x}{a}\right),
+        &amp;&amp;\text{from the } x\text{-axis up to the edge of } E \text{ in the } xy\text{-plane,}</mrow>
+        <mrow>0 &amp;\le x \le a,
+        &amp;&amp;\text{from the } y\text{-axis to the vertex } (a,0,0).</mrow>
+      </md>
+      <p component="hw10-solutions">
+        The limit for <m>z</m> comes from solving
+        <m>\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1</m> for <m>z</m>.
+        Setting <m>z = 0</m> in that equation gives the line
+        <m>\frac{x}{a} + \frac{y}{b} = 1</m>, where the slanted face meets
+        the <m>xy</m>-plane; solving it for <m>y</m> gives the limit for
+        <m>y</m>. The projection <m>D</m> of <m>E</m> onto the
+        <m>xy</m>-plane is the triangle under that line, and across
+        <m>D</m> the variable <m>x</m> runs from <m>0</m> to <m>a</m>. The
+        two figures below show the limits for <m>z</m> and for <m>y</m>.
+      </p>
       <figure xml:id="fig-hw10o-sol-tetrahedron-shadow" component="hw10-solutions">
       <caption>
       The tetrahedron <m>E</m> above its projection <m>D</m> onto the
@@ -640,46 +656,72 @@ axes(a + 1.3, b + 1.3, c + 1.1);
       </image>
       </figure>
       <p component="hw10-solutions">
-        <term>Step 4: integrate in <m>z</m>.</term> The integrand
-        <m>1+x</m> does not depend on <m>z</m>, so the innermost integral
-        is <m>1+x</m> times the length of the interval:
+        With these limits,
       </p>
       <me component="hw10-solutions">
-        \int_0^{c(1 - x/a - y/b)} (1+x)\,dz
-        = c\,(1+x)\left(1 - \frac{x}{a} - \frac{y}{b}\right).
+        \iiint_E (1+x)\,dV
+        = \int_0^{a} \int_0^{b(1 - x/a)} \int_0^{c(1 - x/a - y/b)}
+        (1+x)\,dz\,dy\,dx.
       </me>
       <p component="hw10-solutions">
-        <term>Step 5: integrate in <m>y</m>.</term> The factor <m>1+x</m>
-        does not depend on <m>y</m> and comes out of the integral. Write
-        <m>u = 1 - \frac{x}{a}</m>, a constant in this step, so that
-        <m>y</m> runs from <m>0</m> to <m>bu</m>:
+        <term>Step 4: integrate in <m>z</m>.</term> Here <m>x</m> and
+        <m>y</m> are fixed, so the integrand <m>1+x</m> is a constant and
+        comes out of the integral, and an antiderivative of <m>1</m> in
+        <m>z</m> is <m>z</m>:
       </p>
-      <me component="hw10-solutions">
-        \int_0^{bu} c\left(u - \frac{y}{b}\right) dy
-        = c\left[\, uy - \frac{y^2}{2b} \,\right]_0^{bu}
-        = c\left(bu^2 - \frac{bu^2}{2}\right)
-        = \frac{bc}{2}\left(1 - \frac{x}{a}\right)^2.
-      </me>
+      <md component="hw10-solutions">
+        <mrow>\int_0^{c(1 - x/a - y/b)} (1+x)\,dz
+        &amp;= (1+x)\Bigl[\, z \,\Bigr]_{z=0}^{z=c(1 - x/a - y/b)}</mrow>
+        <mrow>&amp;= (1+x)\left(c\left(1 - \frac{x}{a} - \frac{y}{b}\right) - 0\right)</mrow>
+        <mrow>&amp;= c\,(1+x)\left(1 - \frac{x}{a} - \frac{y}{b}\right).</mrow>
+      </md>
       <p component="hw10-solutions">
-        This is the area of the triangular cross-section of <m>E</m> at
-        <m>x</m>, shown in the figure. So far,
+        <term>Step 5: integrate in <m>y</m>.</term> Now only <m>x</m> is
+        fixed, so <m>c\,(1+x)</m> comes out of the integral and
+        <m>1 - \frac{x}{a}</m> is a constant. An antiderivative of
+        <m>1 - \frac{x}{a} - \frac{y}{b}</m> in <m>y</m> is
+        <m>\left(1 - \frac{x}{a}\right)y - \frac{y^2}{2b}</m>:
+      </p>
+      <md component="hw10-solutions">
+        <mrow>\int_0^{b(1 - x/a)} c\,(1+x)\left(1 - \frac{x}{a} - \frac{y}{b}\right) dy
+        &amp;= c\,(1+x) \int_0^{b(1 - x/a)} \left(1 - \frac{x}{a} - \frac{y}{b}\right) dy</mrow>
+        <mrow>&amp;= c\,(1+x) \left[\left(1 - \frac{x}{a}\right) y - \frac{y^2}{2b}\right]_{y=0}^{y=b(1 - x/a)}</mrow>
+        <mrow>&amp;= c\,(1+x) \left[\left(1 - \frac{x}{a}\right) \cdot b\left(1 - \frac{x}{a}\right)
+        - \frac{b^2\left(1 - \frac{x}{a}\right)^2}{2b} - 0\right]</mrow>
+        <mrow>&amp;= c\,(1+x) \left[b\left(1 - \frac{x}{a}\right)^2 - \frac{b}{2}\left(1 - \frac{x}{a}\right)^2\right]</mrow>
+        <mrow>&amp;= \frac{bc}{2}\,(1+x)\left(1 - \frac{x}{a}\right)^2.</mrow>
+      </md>
+      <p component="hw10-solutions">
+        So far,
       </p>
       <me component="hw10-solutions">
         \iiint_E (1+x)\,dV
         = \frac{bc}{2} \int_0^{a} (1+x)\left(1 - \frac{x}{a}\right)^2 dx.
       </me>
       <p component="hw10-solutions">
-        <term>Step 6: integrate in <m>x</m>.</term> Substitute
-        <m>u = 1 - \frac{x}{a}</m>: then <m>x = a(1-u)</m>,
-        <m>dx = -a\,du</m>, and <m>u</m> runs from <m>1</m> down to
-        <m>0</m>. Turning the limits around absorbs the minus sign:
+        <term>Step 6: integrate in <m>x</m>.</term> First expand the
+        integrand, using
+        <m>\left(1 - \frac{x}{a}\right)^2 = 1 - \frac{2x}{a} + \frac{x^2}{a^2}</m>:
+      </p>
+      <md component="hw10-solutions">
+        <mrow>(1+x)\left(1 - \frac{x}{a}\right)^2
+        &amp;= \left(1 - \frac{2x}{a} + \frac{x^2}{a^2}\right) + x\left(1 - \frac{2x}{a} + \frac{x^2}{a^2}\right)</mrow>
+        <mrow>&amp;= 1 - \frac{2x}{a} + \frac{x^2}{a^2} + x - \frac{2x^2}{a} + \frac{x^3}{a^2}</mrow>
+        <mrow>&amp;= 1 + \left(1 - \frac{2}{a}\right)x + \left(\frac{1}{a^2} - \frac{2}{a}\right)x^2 + \frac{x^3}{a^2}.</mrow>
+      </md>
+      <p component="hw10-solutions">
+        Then integrate term by term and evaluate from <m>0</m> to <m>a</m>;
+        every term is <m>0</m> at <m>x = 0</m>:
       </p>
       <md component="hw10-solutions">
         <mrow>\int_0^{a} (1+x)\left(1 - \frac{x}{a}\right)^2 dx
-        &amp;= a \int_0^{1} \bigl(1 + a(1-u)\bigr)\,u^2\,du
-        = a \int_0^{1} \bigl((1+a)\,u^2 - a\,u^3\bigr)\,du</mrow>
-        <mrow>&amp;= a\left(\frac{1+a}{3} - \frac{a}{4}\right)
-        = \frac{a\,(a+4)}{12}.</mrow>
+        &amp;= \left[\, x + \left(1 - \frac{2}{a}\right)\frac{x^2}{2}
+        + \left(\frac{1}{a^2} - \frac{2}{a}\right)\frac{x^3}{3} + \frac{x^4}{4a^2} \,\right]_{x=0}^{x=a}</mrow>
+        <mrow>&amp;= a + \left(1 - \frac{2}{a}\right)\frac{a^2}{2}
+        + \left(\frac{1}{a^2} - \frac{2}{a}\right)\frac{a^3}{3} + \frac{a^4}{4a^2}</mrow>
+        <mrow>&amp;= a + \left(\frac{a^2}{2} - a\right) + \left(\frac{a}{3} - \frac{2a^2}{3}\right) + \frac{a^2}{4}</mrow>
+        <mrow>&amp;= \frac{a}{3} + \left(\frac{1}{2} - \frac{2}{3} + \frac{1}{4}\right)a^2
+        = \frac{a}{3} + \frac{a^2}{12} = \frac{a\,(a+4)}{12}.</mrow>
       </md>
       <p component="hw10-solutions">
         <term>Step 7: put the pieces together.</term>
@@ -689,6 +731,30 @@ axes(a + 1.3, b + 1.3, c + 1.1);
         = \frac{bc}{2} \cdot \frac{a\,(a+4)}{12}
         = \frac{abc\,(a+4)}{24}.
       </me>
+      <p component="hw10-solutions">
+        <term>Method 2: by cross-sections.</term> The cross-section of
+        <m>E</m> at a fixed <m>x</m> is a right triangle with legs
+        <m>b\left(1-\frac{x}{a}\right)</m> and
+        <m>c\left(1-\frac{x}{a}\right)</m>, of area
+        <m>\frac{bc}{2}\left(1-\frac{x}{a}\right)^2</m> (see the last
+        figure). The tetrahedron <m>E</m> has vertices <m>(0,0,0)</m>,
+        <m>(a,0,0)</m>, <m>(0,b,0)</m>, <m>(0,0,c)</m>, so
+      </p>
+      <me component="hw10-solutions">
+        \iint_S \mathbf{F}\cdot\hat{\mathbf{n}}\,d\sigma
+        = \iiint_E (1+x)\,dV
+        = \frac{bc}{2}\int_0^{a}(1+x)\left(1-\frac{x}{a}\right)^2 dx
+        = \frac{abc\,(a+4)}{24},
+      </me>
+      <p component="hw10-solutions">
+        using <m>\int_0^{a}(1+x)\left(1-\tfrac{x}{a}\right)^2 dx
+        = \tfrac{a}{3} + \tfrac{a^2}{12} = \tfrac{a(a+4)}{12}</m>. (Step 6
+        of Method 1 works this integral out term by term. The substitution
+        <m>u = 1 - \frac{x}{a}</m>, with <m>dx = -a\,du</m>, gives it
+        faster:
+        <m>a\int_0^{1}\bigl(1 + a(1-u)\bigr)u^2\,du
+        = a\left(\frac{1+a}{3} - \frac{a}{4}\right)</m>.)
+      </p>
       <p component="hw10-solutions">
         <term>A check.</term> <m>\iiint_E 1\,dV</m> is the volume of
         <m>E</m>, <m>\frac{abc}{6}</m>, and
