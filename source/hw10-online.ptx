@@ -39,6 +39,11 @@
 <!-- labelled steps on Dec 5, 2026, at the instructor's request: the         -->
 <!-- divergence, the Divergence Theorem, the limits, the z-, y- and          -->
 <!-- x-integrations, the result, and a check by volume and centroid.         -->
+<!-- Step 3 has two figures of its own: an Asymptote drawing of E above its  -->
+<!-- projection D onto the xy-plane, with a vertical segment for the z-limits -->
+<!-- (fig-hw10o-sol-tetrahedron-shadow), and a PreFigure diagram of D with a  -->
+<!-- vertical strip for the y-limits (fig-hw10o-sol-tetrahedron-region),      -->
+<!-- without annotations, as this solution is randomized.                     -->
 <section xml:id="sec-exercises-hw10-online" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Assignment 10</title>
 
@@ -539,14 +544,101 @@ axes(2.4, 2.3, h + 1.4);
         equation for <m>z</m> gives the top of <m>E</m>,
         <m>z = c\left(1 - \frac{x}{a} - \frac{y}{b}\right)</m>. That plane
         meets the <m>xy</m>-plane along the line
-        <m>y = b\left(1 - \frac{x}{a}\right)</m>, and <m>x</m> runs from
-        <m>0</m> to <m>a</m>. So
+        <m>y = b\left(1 - \frac{x}{a}\right)</m>, so the projection
+        <m>D</m> of <m>E</m> onto the <m>xy</m>-plane is the triangle under
+        that line, and <m>x</m> runs from <m>0</m> to <m>a</m> (see the two
+        figures below). So
       </p>
       <me component="hw10-solutions">
         \iiint_E (1+x)\,dV
         = \int_0^{a} \int_0^{b(1 - x/a)} \int_0^{c(1 - x/a - y/b)}
         (1+x)\,dz\,dy\,dx.
       </me>
+      <figure xml:id="fig-hw10o-sol-tetrahedron-shadow" component="hw10-solutions">
+      <caption>
+      The tetrahedron <m>E</m> above its projection <m>D</m> onto the
+      <m>xy</m>-plane, shaded. Over each point <m>(x,y)</m> of <m>D</m>,
+      <m>z</m> runs from the floor <m>z = 0</m> up to the slanted face
+      <m>z = c\left(1-\frac{x}{a}-\frac{y}{b}\right)</m>.
+      </caption>
+      <image xml:id="image-hw10o-sol-tetrahedron-shadow" width="80%">
+        <shortdescription>A tetrahedron in the first octant above its shaded triangular base in the xy-plane, with a vertical segment from the base up to the slanted face.</shortdescription>
+        <asymptote>
+<![CDATA[// The tetrahedron E above its projection D onto the xy-plane (drawn with
+// a = 3, b = 2, c = 2.5), and a vertical segment over a point (x, y) of D,
+// from the floor z = 0 up to the slanted face z = c(1 - x/a - y/b).
+import graph3;
+if(settings.outformat != "html") settings.render=0;  // vector PDF, no OpenGL
+size(12cm);
+currentprojection = orthographic((5, 3, 2.4));
+currentlight = Headlamp;
+currentlight.background = white;
+pen oiblue = rgb(0/255, 114/255, 178/255);
+pen oiver  = rgb(213/255, 94/255, 0/255);
+pen oigreen = rgb(0/255, 158/255, 115/255);
+pen axispen = gray(0.25) + linewidth(0.7pt);
+void axes(real ax, real ay, real az) {
+  draw(Label("$x$", EndPoint, fontsize(16pt)), O--ax*X, axispen, Arrow3(size=8));
+  draw(Label("$y$", EndPoint, fontsize(16pt)), O--ay*Y, axispen, Arrow3(size=8));
+  draw(Label("$z$", EndPoint, fontsize(16pt)), O--az*Z, axispen, Arrow3(size=8));
+}
+material soft(pen c, real op) { return material(c + opacity(op), emissivepen=0.35*c, specularpen=gray(0.05)); }
+pen dkgreen = 0.6*oigreen, dkblue = 0.75*oiblue;
+real a = 3, b = 2, c = 2.5;
+triple A = (a, 0, 0), B = (0, b, 0), Cc = (0, 0, c);
+// the shadow D: the face of E that lies in the xy-plane
+draw(surface(O--A--B--cycle), surfacepen=soft(oigreen, 0.45));
+draw(O--A--B--cycle, dkgreen + linewidth(1.5pt));
+draw(surface(O--B--Cc--cycle), surfacepen=soft(oiblue, 0.15));
+draw(surface(O--A--Cc--cycle), surfacepen=soft(oiblue, 0.15));
+draw(surface(A--B--Cc--cycle), surfacepen=soft(oiblue, 0.25));
+draw(A--Cc--B, oiblue + linewidth(1.3pt));
+draw(O--Cc, oiblue + linewidth(0.8pt));
+// a vertical segment over the point (x0, y0) of D
+real x0 = 1.3, y0 = 0.3, ztop = c*(1 - x0/a - y0/b);
+triple P = (x0, y0, 0), T = (x0, y0, ztop);
+draw(P--T, oiver + linewidth(1.8pt));
+dot(P, oiver); dot(T, oiver);
+label("$z=0$", P, 1.2*E, oiver + fontsize(13pt));
+label("$z=c\left(1-\frac{x}{a}-\frac{y}{b}\right)$", T, 1.3*W, oiver + fontsize(13pt));
+label("$D$", (1.55, 0.25, 0), dkgreen + fontsize(18pt));
+dot(A, oiblue); dot(B, oiblue); dot(Cc, oiblue);
+label("$(a,0,0)$", A, NW, dkblue + fontsize(15pt));
+label("$(0,b,0)$", B, SE, dkblue + fontsize(15pt));
+label("$(0,0,c)$", Cc, E, dkblue + fontsize(15pt));
+label("$E$", (0.3, 0.35, 1.55), fontsize(18pt));
+axes(a + 1.3, b + 1.3, c + 1.1);
+]]>
+        </asymptote>
+      </image>
+      </figure>
+      <figure xml:id="fig-hw10o-sol-tetrahedron-region" component="hw10-solutions">
+      <caption>
+      The projection <m>D</m> of <m>E</m> onto the <m>xy</m>-plane: the
+      triangle with vertices <m>(0,0)</m>, <m>(a,0)</m> and <m>(0,b)</m>,
+      under the line <m>y = b\left(1-\frac{x}{a}\right)</m> where the
+      slanted face meets the <m>xy</m>-plane. For each <m>x</m> between
+      <m>0</m> and <m>a</m>, <m>y</m> runs from <m>0</m> up to that line.
+      </caption>
+      <image width="55%">
+        <shortdescription>A right triangle in the xy-plane with legs a and b under the line y = b(1 - x/a), with a vertical strip from the x-axis up to the line.</shortdescription>
+        <prefigure xmlns="https://prefigure.org" label="prefigure-hw10o-sol-tetrahedron-region">
+          <diagram dimensions="(320,240)" margins="10">
+            <coordinates bbox="(-0.45,-0.5,3.75,2.6)">
+              <polygon at="ttr-region" points="((0,0),(3,0),(0,2))" fill="#cfe0f5" stroke="#0072B2" thickness="2.5"/>
+              <axes at="ttr-axes" xlabel="x" ylabel="y" decorations="no" arrows="1"/>
+              <line at="ttr-strip" endpoints="((1.2,0),(1.2,1.2))" stroke="#D55E00" thickness="3"/>
+              <label at="ttr-line" anchor="(2.3,0.5)" alignment="ne" color="#0072B2"><m>y = b\left(1-\frac{x}{a}\right)</m></label>
+              <label at="ttr-a" anchor="(3,0)" alignment="s"><m>a</m></label>
+              <label at="ttr-b" anchor="(0,2)" alignment="w"><m>b</m></label>
+              <label at="ttr-x" anchor="(1.2,0)" alignment="s" color="#D55E00"><m>x</m></label>
+              <label at="ttr-lim" anchor="(1.22,1.25)" alignment="ne" color="#D55E00"><m>0 \le y \le b\left(1-\frac{x}{a}\right)</m></label>
+              <label at="ttr-D" anchor="(0.45,0.55)" color="#0072B2"><m>D</m></label>
+            </coordinates>
+          </diagram>
+        </prefigure>
+      </image>
+      </figure>
       <p component="hw10-solutions">
         <term>Step 4: integrate in <m>z</m>.</term> The integrand
         <m>1+x</m> does not depend on <m>z</m>, so the innermost integral
